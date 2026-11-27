@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulin Mahoni — Hunian Nyaman & New Sport Arena</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            mahoni: {
+              green: '#144D36',
+              greenHover: '#0E3A28',
+              greenLight: '#1E6B4B',
+              red: '#9E2A2B',
+              darkBg: '#0B1210',
+              darkCard: '#131E1B',
+              darkSurface: '#1A2824',
+              darkBorder: '#243631',
+            }
+          },
+          boxShadow: {
+            'pill': '0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+            'card': '0 12px 32px -4px rgba(16, 24, 40, 0.06), 0 4px 12px -2px rgba(16, 24, 40, 0.03)',
+            'darkCard': '0 14px 34px -4px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Transisi halus saat perpindahan mode malam/siang */
+    body, header, section, div, button, input, select, table, tr, td, th {
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    /* Custom scrollbar rapi */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(20, 77, 54, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(20, 77, 54, 0.6);
+    }
+
+    /* Animasi halus untuk hero slide */
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-zoom {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    .hero-paused {
+      animation-play-state: paused;
+    }
+
+    /* Hilangkan scrollbar horizontal pada chip filter di mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 dark:bg-mahoni-darkBg dark:text-slate-100 antialiased selection:bg-mahoni-green selection:text-white overflow-x-hidden">
+
+  <!-- ==================== FLOATING NAVBAR ==================== -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6">
+    <nav class="max-w-6xl mx-auto bg-white/95 dark:bg-mahoni-darkCard/95 backdrop-blur-md border border-slate-100 dark:border-mahoni-darkBorder rounded-full shadow-pill px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      
+      <!-- Brand Logo: ULIN MAHONI -->
+      <a href="#beranda" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Ikon Pohon Mahoni -->
+          <svg class="w-5 h-5 text-mahoni-green dark:text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.5 2 6 4.5 6 7.5c0 1.2.4 2.3 1.1 3.2C5.3 11.4 4 13.1 4 15.2 4 17.9 6.2 20 9 20h2v2h2v-2h2c2.8 0 5-2.1 5-4.8 0-2.1-1.3-3.8-3.1-4.5.7-.9 1.1-2 1.1-3.2C18 4.5 15.5 2 12 2zm0 2c2.3 0 4 1.6 4 3.5 0 1.1-.6 2.1-1.5 2.7l-.9.6 1 .4c1.4.5 2.4 1.8 2.4 3.3 0 1.7-1.4 3-3.2 3H13v-3.5l2.2-1.8-1.2-1.5-1 0.8V8h-2v4.5l-1-.8-1.2 1.5L11 15v3.5H9.2C7.4 18.5 6 17.2 6 15.5c0-1.5 1-2.8 2.4-3.3l1-.4-.9-.6C7.6 9.6 7 8.6 7 7.5 7 5.6 8.7 4 12 4z"/>
+          </svg>
+        </div>
+        <div class="font-extrabold tracking-tight text-sm sm:text-base leading-none">
+          <span class="text-mahoni-red dark:text-rose-400">ULIN</span>
+          <span class="text-mahoni-green dark:text-emerald-400 ml-0.5">MAHONI</span>
+        </div>
+      </a>
+
+      <!-- Center Menu Pill -->
+      <div class="hidden md:flex items-center bg-slate-50/90 dark:bg-mahoni-darkSurface/90 border border-slate-200/70 dark:border-mahoni-darkBorder rounded-full p-1 gap-1">
+        <a href="#beranda" onclick="setActiveNav(this)" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-mahoni-darkCard text-mahoni-green dark:text-emerald-400 shadow-xs">
+          Beranda
+        </a>
+        <button type="button" onclick="openInfoModal('Kerjasama')" class="nav-link px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-mahoni-green dark:hover:text-emerald-400">
+          Kerjasama
+        </button>
+        <button type="button" onclick="openInfoModal('Korporasi')" class="nav-link px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-mahoni-green dark:hover:text-emerald-400">
+          Korporasi
+        </button>
+        <button type="button" onclick="openInfoModal('Tentang Kami')" class="nav-link px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-mahoni-green dark:hover:text-emerald-400">
+          Tentang Kami
+        </button>
+      </div>
+
+      <!-- Right Controls: Tombol Pemesanan Saya Sesuai Sample Image, Theme Toggle, Language, Auth -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Tombol Pemesanan Saya (Gaya Persis seperti Sample Gambar) -->
+        <button type="button" onclick="openMyBookingsModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mahoni-green hover:bg-mahoni-greenHover text-white text-xs font-bold shadow-sm transition-transform active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Pemesanan Saya</span>
+          <span id="bookingCountBadge" class="hidden ml-0.5 px-1.5 py-0.2 rounded-full bg-mahoni-red text-white text-[10px] font-extrabold">0</span>
+        </button>
+
+        <!-- Tombol Toggle Mode Malam / Siang -->
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Ganti Mode Malam atau Siang" title="Mode Siang / Malam" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-mahoni-darkSurface dark:hover:bg-slate-800 border border-slate-200/70 dark:border-mahoni-darkBorder flex items-center justify-center text-slate-700 dark:text-amber-300">
+          <!-- Sun Icon -->
+          <svg id="sunIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moonIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Pemilih Bahasa ID -->
+        <button type="button" onclick="toggleLanguage()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+          <span id="langLabel">ID</span>
+          <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Tombol Masuk & Daftar -->
+        <div id="guestAuthButtons" class="hidden items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="openAuthModal('Masuk')" class="hidden sm:inline-block px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-mahoni-green dark:hover:text-emerald-400">
+            Masuk
+          </button>
+          <button type="button" onclick="openAuthModal('Daftar')" class="px-4 py-1.5 sm:py-2 rounded-full bg-mahoni-green hover:bg-mahoni-greenHover text-white text-xs font-semibold shadow-sm">
+            Daftar
+          </button>
+        </div>
+
+        <!-- Profil Akun Login -->
+        <button id="userProfilePill" type="button" onclick="openAccountModal()" title="Profil & Data Akun Login" class="inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:hover:bg-emerald-900/70 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold text-mahoni-green dark:text-emerald-300 transition-colors">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span class="font-normal text-slate-500 dark:text-slate-400">Halo,</span>
+          <span id="navUserName" class="max-w-[90px] sm:max-w-[120px] truncate">Alvan Tobing</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] overflow-hidden rounded-br-[64px] sm:rounded-br-[96px] bg-slate-900 shadow-md">
+    <img
+      id="heroImage"
+      src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
+      onerror="this.onerror=null; this.src='https://placehold.co/1920x900/144D36/FFFFFF?text=Ulin+Mahoni+Residence+%26+Sport';"
+      alt="Ulin Mahoni Properti & Arena Olahraga"
+      class="w-full h-full object-cover object-center hero-zoom opacity-85 dark:opacity-70"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/70"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pt-12 pb-14">
+      <span id="heroBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Hunian Nyaman & Kini Hadir Fasilitas New Sport
+      </span>
+      <h1 id="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight max-w-3xl leading-tight drop-shadow-sm">
+        Temukan Hunian Impian & Arena Olahraga Terbaik
+      </h1>
+      <p id="heroSubtitle" class="mt-2.5 text-xs sm:text-sm md:text-base text-slate-200 max-w-xl font-normal">
+        Kos, Apartemen, Villa, Hotel, hingga Lapangan Sport modern dalam satu platform pemesanan praktis.
+      </p>
+    </div>
+    <button
+      id="heroPlayPauseBtn"
+      type="button"
+      onclick="toggleHeroMotion()"
+      aria-label="Jeda atau Putar Latar Hero"
+      title="Jeda / Putar Animasi Latar"
+      class="absolute bottom-5 right-8 sm:bottom-7 sm:right-14 w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-transform active:scale-95"
+    >
+      <svg id="pauseSvg" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+        <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+      </svg>
+      <svg id="playSvg" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ==================== MAIN VIEW (CATALOG & SEARCH) ==================== -->
+  <main id="mainCatalogView" class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 -mt-12 sm:-mt-14 pb-20">
+    
+    <!-- CARD 1: SEARCH BAR -->
+    <div class="bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder rounded-2xl shadow-card dark:shadow-darkCard p-3.5 sm:p-4">
+      <form onsubmit="handleSearchSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch">
+        
+        <div class="lg:col-span-3 flex flex-col justify-center px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-mahoni-darkBorder bg-slate-50/50 dark:bg-mahoni-darkSurface/70">
+          <label for="searchCategory" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-1">TIPE PROPERTI</label>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-mahoni-green dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+            <select id="searchCategory" onchange="syncCategoryFromSelect(this.value)" class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer">
+              <option value="Semua" class="dark:bg-mahoni-darkCard dark:text-slate-100">Semua Properti</option>
+              <option value="Kos" class="dark:bg-mahoni-darkCard dark:text-slate-100">Kos</option>
+              <option value="Apartemen" class="dark:bg-mahoni-darkCard dark:text-slate-100">Apartemen</option>
+              <option value="Villa" class="dark:bg-mahoni-darkCard dark:text-slate-100">Villa</option>
+              <option value="Hotel" class="dark:bg-mahoni-darkCard dark:text-slate-100">Hotel</option>
+              <option value="Sport" class="dark:bg-mahoni-darkCard dark:text-slate-100">Sport (New)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col justify-center px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-mahoni-darkBorder bg-slate-50/50 dark:bg-mahoni-darkSurface/70">
+          <label id="periodeLabel" for="searchPeriod" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-1">PERIODE</label>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-mahoni-green dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <select id="searchPeriod" class="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer">
+              <option value="Harian" class="dark:bg-mahoni-darkCard dark:text-slate-100">Harian</option>
+              <option value="Per Jam" class="dark:bg-mahoni-darkCard dark:text-slate-100">Per Jam (Sport)</option>
+              <option value="Bulanan" class="dark:bg-mahoni-darkCard dark:text-slate-100">Bulanan</option>
+              <option value="Tahunan" class="dark:bg-mahoni-darkCard dark:text-slate-100">Tahunan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col justify-center px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-mahoni-darkBorder bg-slate-50/50 dark:bg-mahoni-darkSurface/70">
+          <label id="checkinLabel" for="searchCheckin" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-1">CHECK-IN</label>
+          <div class="flex items-center gap-1.5">
+            <input id="searchCheckin" type="date" class="w-full bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col justify-center px-3.5 py-2.5 rounded-xl border border-slate-200/80 dark:border-mahoni-darkBorder bg-slate-50/50 dark:bg-mahoni-darkSurface/70">
+          <label id="checkoutLabel" for="searchCheckout" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-1">CHECK-OUT</label>
+          <div class="flex items-center gap-1.5">
+            <input id="searchCheckout" type="date" class="w-full bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-3 flex">
+          <button type="submit" class="w-full bg-mahoni-green hover:bg-mahoni-greenHover text-white font-semibold text-xs sm:text-sm rounded-xl px-5 py-3.5 flex items-center justify-center gap-2 shadow-sm active:scale-[0.99]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path stroke-linecap="round" d="M21 21l-4.35-4.35"></path></svg>
+            <span id="searchBtnText">Cari Property</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- CARD 2: KATEGORI & LOKASI -->
+    <div class="mt-5 bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder rounded-2xl shadow-card dark:shadow-darkCard p-5 sm:p-6">
+      <div>
+        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
+          <svg class="w-4 h-4 text-mahoni-green dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+          <span>KATEGORI PROPERTI</span>
+        </div>
+        <div id="categoryChips" class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-cat="Semua" onclick="selectCategory('Semua')" class="cat-chip px-4 py-2 rounded-full text-xs font-semibold bg-mahoni-green text-white shadow-xs">Semua</button>
+          <button type="button" data-cat="Kos" onclick="selectCategory('Kos')" class="cat-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Kos</button>
+          <button type="button" data-cat="Apartemen" onclick="selectCategory('Apartemen')" class="cat-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Apartemen</button>
+          <button type="button" data-cat="Villa" onclick="selectCategory('Villa')" class="cat-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Villa</button>
+          <button type="button" data-cat="Hotel" onclick="selectCategory('Hotel')" class="cat-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Hotel</button>
+          <button type="button" data-cat="Sport" onclick="selectCategory('Sport')" class="cat-chip relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-mahoni-green dark:text-emerald-300 border border-mahoni-green/30 dark:border-emerald-600/40 hover:bg-emerald-100">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path stroke-linecap="round" d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"></path></svg>
+            <span>Sport</span>
+            <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider rounded-full bg-mahoni-red text-white leading-none">NEW</span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="my-4 border-slate-100 dark:border-mahoni-darkBorder" />
+
+      <div>
+        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
+          <svg class="w-4 h-4 text-mahoni-green dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span>LOKASI</span>
+        </div>
+        <div id="locationChips" class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-loc="Semua Kota" onclick="selectLocation('Semua Kota')" class="loc-chip px-4 py-2 rounded-full text-xs font-semibold bg-mahoni-green text-white shadow-xs">Semua Kota</button>
+          <button type="button" data-loc="Bogor" onclick="selectLocation('Bogor')" class="loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Bogor</button>
+          <button type="button" data-loc="Jakarta Barat" onclick="selectLocation('Jakarta Barat')" class="loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Jakarta Barat</button>
+          <button type="button" data-loc="Tabanan" onclick="selectLocation('Tabanan')" class="loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Tabanan</button>
+          <button type="button" data-loc="Pontianak" onclick="selectLocation('Pontianak')" class="loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Pontianak</button>
+          <button type="button" data-loc="Kendari" onclick="selectLocation('Kendari')" class="loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">Kendari</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LISTING SECTION ==================== -->
+    <section id="listingSection" class="mt-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 id="listingHeading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Rekomendasi Properti & Sport Arena</h2>
+            <span id="sportActiveTag" class="hidden px-2.5 py-0.5 rounded-full bg-mahoni-red/10 text-mahoni-red dark:bg-rose-500/20 dark:text-rose-300 text-xs font-bold">NEW SPORT ACTIVE</span>
+          </div>
+          <p id="listingSubheading" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Menampilkan semua pilihan unit terbaik & lapangan olahraga siap booking</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="resultCounter" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white dark:bg-mahoni-darkCard border border-slate-200 dark:border-mahoni-darkBorder text-slate-600 dark:text-slate-300">0 Unit Tersedia</span>
+        </div>
+      </div>
+      <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOOKING & CHECKOUT PAGE VIEW ==================== -->
+  <div id="bookingPageView" class="hidden relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <button type="button" onclick="closeBookingPage()" class="inline-flex items-center gap-2 text-xs font-bold text-mahoni-green dark:text-emerald-400 hover:underline mb-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          <span>Kembali ke Beranda / Katalog</span>
+        </button>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Selesaikan Pembayaran</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Pilih metode pembayaran dan perlengkapan tambahan yang Anda inginkan</p>
+      </div>
+    </div>
+
+    <form id="bookingForm" onsubmit="submitBooking(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <input type="hidden" id="bookingItemId" />
+
+      <!-- KIRI: FORM CONFIG & PEMBAYARAN -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- CARD JADWAL & FASILITAS -->
+        <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-4 sm:p-6 shadow-card space-y-5">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-mahoni-darkBorder pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-mahoni-green text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <h4 class="text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-white">Jadwal & Fasilitas Lapangan</h4>
+            </div>
+            <span id="pageModalCategoryBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[10px] font-bold text-mahoni-green dark:text-emerald-400 shrink-0">Pilih Sesi</span>
+          </div>
+
+          <div>
+            <label id="modalCourtLabel" for="bookingCourtSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Pilih Lapangan / Court</label>
+            <select id="bookingCourtSelect" onchange="handleCourtOrDateChange()" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-mahoni-green">
+              <!-- Options populated dynamically -->
+            </select>
+          </div>
+
+          <div id="bookingDateGrid" class="grid grid-cols-1 sm:grid-cols-1 gap-3">
+            <div>
+              <label for="bookingDate" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Tanggal Booking</label>
+              <input id="bookingDate" type="date" required onchange="handleCourtOrDateChange()" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none focus:border-mahoni-green" />
+            </div>
+            <div id="durationWrapper" class="hidden">
+              <label id="bookingDurationLabel" for="bookingDuration" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Durasi (Malam / Bulan)</label>
+              <select id="bookingDuration" onchange="recalculateBookingTotal()" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-mahoni-green">
+                <option value="1" class="dark:bg-mahoni-darkCard dark:text-slate-100">1 Malam / Bulan</option>
+                <option value="2" class="dark:bg-mahoni-darkCard dark:text-slate-100">2 Malam / Bulan</option>
+                <option value="3" class="dark:bg-mahoni-darkCard dark:text-slate-100">3 Malam / Bulan</option>
+                <option value="4" class="dark:bg-mahoni-darkCard dark:text-slate-100">4 Malam / Bulan</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sportDurationSection" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Durasi Sewa Lapangan</label>
+              <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-mahoni-darkSurface border border-slate-200 dark:border-mahoni-darkBorder rounded-full px-2 py-0.5">
+                <button type="button" onclick="adjustSportDuration(-1)" class="w-5 h-5 rounded-full bg-white dark:bg-mahoni-darkCard dark:text-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center hover:bg-mahoni-green hover:text-white">−</button>
+                <span id="sportDurationBadge" class="text-[11px] font-extrabold text-mahoni-green dark:text-emerald-400 px-1.5 tabular-nums">1 Jam</span>
+                <button type="button" onclick="adjustSportDuration(1)" class="w-5 h-5 rounded-full bg-white dark:bg-mahoni-darkCard dark:text-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center hover:bg-mahoni-green hover:text-white">+</button>
+              </div>
+            </div>
+            <div id="sportDurationPills" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <div id="sportSlotSection" class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Jam Mulai (08:00 – 22:00)</label>
+              <div class="flex items-center gap-3 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 dark:bg-mahoni-darkSurface border border-slate-300 dark:border-mahoni-darkBorder"></span> Tersedia</span>
+                <span class="inline-flex items-center gap-1 text-mahoni-green dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-sm bg-mahoni-green"></span> Dipilih</span>
+                <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400"><span class="w-2.5 h-2.5 rounded-sm bg-rose-100 dark:bg-rose-950 border border-rose-300 dark:border-rose-800"></span> Terbooking</span>
+              </div>
+            </div>
+            <div id="slotSelectionBanner" class="px-3.5 py-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-[11px] font-semibold text-mahoni-green dark:text-emerald-300 flex flex-wrap items-center justify-between gap-2">
+              <span id="slotRangeText" class="tabular-nums">Jadwal dipilih: 08:00 – 09:00 (1 Jam)</span>
+              <span id="bookedCountInfo" class="text-[10px] font-bold text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <div id="bookedAlertNotice" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold text-rose-700 dark:text-rose-300">
+              Tanggal / jam tersebut sudah terbooking. Silakan pilih jam atau lapangan lain.
+            </div>
+            <div id="timeSlotGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- CARD PERLENGKAPAN SPORT -->
+        <div id="sportAddonSection" class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-4 sm:p-6 shadow-card space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold text-mahoni-green dark:text-emerald-300">Tambahkan Perlengkapan Sport</p>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Opsional</span>
+          </div>
+          
+          <div class="space-y-1">
+            <label for="addonGearSelect" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200">Sewa Raket / Bola & Rompi</label>
+            <select id="addonGearSelect" onchange="recalculateBookingTotal()" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-mahoni-green cursor-pointer">
+              <option value="0" class="dark:bg-mahoni-darkCard dark:text-slate-100">Tidak Menggunakan (+Rp 0)</option>
+              <option value="35000" class="dark:bg-mahoni-darkCard dark:text-slate-100">Sewa Raket Standar (+Rp 35.000)</option>
+              <option value="50000" class="dark:bg-mahoni-darkCard dark:text-slate-100">Sewa Raket Premium Pro (+Rp 50.000)</option>
+              <option value="25000" class="dark:bg-mahoni-darkCard dark:text-slate-100">Bola & Set Rompi Tim (+Rp 25.000)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label for="addonRefreshmentSelect" class="block text-[11px] font-bold text-slate-700 dark:text-slate-200">Paket Minuman Isotonik & Handuk</label>
+            <select id="addonRefreshmentSelect" onchange="recalculateBookingTotal()" class="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-mahoni-green cursor-pointer">
+              <option value="0" class="dark:bg-mahoni-darkCard dark:text-slate-100">Tidak Menggunakan (+Rp 0)</option>
+              <option value="25000" class="dark:bg-mahoni-darkCard dark:text-slate-100">1 Botol Isotonik + Handuk Dingin (+Rp 25.000)</option>
+              <option value="45000" class="dark:bg-mahoni-darkCard dark:text-slate-100">2 Botol Isotonik + 2 Handuk Dingin (+Rp 45.000)</option>
+              <option value="75000" class="dark:bg-mahoni-darkCard dark:text-slate-100">Paket Tim (4 Isotonik + 4 Handuk) (+Rp 75.000)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CARD VOUCHER -->
+        <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-4 sm:p-6 shadow-card space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label for="voucherCodeInput" class="text-xs font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
+              <span>🎟️</span><span>Input Kode Voucher</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="quickFillVoucher('MAHONI10')" class="px-2 py-0.5 rounded-md bg-emerald-100/80 dark:bg-emerald-950/70 text-[10px] font-bold text-mahoni-green dark:text-emerald-300">MAHONI10</button>
+              <button type="button" onclick="quickFillVoucher('SPORT20K')" class="px-2 py-0.5 rounded-md bg-emerald-100/80 dark:bg-emerald-950/70 text-[10px] font-bold text-mahoni-green dark:text-emerald-300">SPORT20K</button>
+              <button type="button" onclick="quickFillVoucher('ULINBARU')" class="px-2 py-0.5 rounded-md bg-emerald-100/80 dark:bg-emerald-950/70 text-[10px] font-bold text-mahoni-green dark:text-emerald-300">ULINBARU</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="voucherCodeInput" type="text" placeholder="Masukkan kode voucher promo..." class="flex-1 min-w-0 h-11 uppercase px-3.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs font-bold tracking-wide text-slate-800 dark:text-slate-100 focus:outline-none focus:border-mahoni-green" />
+            <button id="applyVoucherBtn" type="button" onclick="applyVoucherCode()" class="h-11 px-5 rounded-xl bg-mahoni-green hover:bg-mahoni-greenHover text-white text-xs font-bold shrink-0">Gunakan</button>
+            <button id="removeVoucherBtn" type="button" onclick="removeVoucherCode()" class="hidden h-11 px-4 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs font-bold shrink-0">Hapus</button>
+          </div>
+          <p id="voucherFeedback" class="hidden text-[11px] font-semibold"></p>
+        </div>
+
+        <!-- CARD METODE PEMBAYARAN -->
+        <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-4 sm:p-6 shadow-card space-y-3">
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-800 dark:text-white uppercase tracking-wider">Metode Pembayaran</h4>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">Pilih kanal pembayaran resmi Ulin Mahoni</p>
+          </div>
+
+          <input type="hidden" id="paymentMethod" value="QRIS" />
+
+          <div class="space-y-2.5" id="paymentMethodCards">
+            <button type="button" data-pay="QRIS" onclick="selectPaymentMethod('QRIS')" class="pay-method-card w-full text-left p-3 rounded-xl border-2 border-mahoni-green dark:border-emerald-500 bg-emerald-50/35 dark:bg-emerald-950/30 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-white border border-slate-200 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0">
+                  <span class="font-black text-[10px] tracking-tighter text-slate-900">QRIS</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-slate-900 dark:text-white truncate">QRIS Instan</p>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">GoPay, OVO, DANA, ShopeePay, Mobile Banking</p>
+                </div>
+              </div>
+              <span class="pay-radio w-4 h-4 rounded-full border-4 border-mahoni-green dark:border-emerald-400 bg-white dark:bg-mahoni-darkCard shrink-0"></span>
+            </button>
+
+            <div class="rounded-xl border-2 border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard overflow-hidden" id="dokuVaWrapper">
+              <button type="button" data-pay="Virtual Account by DOKU" onclick="selectPaymentMethod('Virtual Account by DOKU')" class="pay-method-card w-full text-left p-3 flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 flex items-center justify-center shrink-0 px-2.5">
+                    <span class="font-black text-[9px] text-mahoni-red dark:text-rose-400 whitespace-nowrap">DOKU VA</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 dark:text-white truncate">Virtual Account by DOKU</p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">BCA, Mandiri, BNI, BRI, Permata</p>
+                  </div>
+                </div>
+                <span class="pay-radio w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-transparent shrink-0"></span>
+              </button>
+
+              <div id="dokuBankSelector" class="hidden p-4 border-t border-slate-100 dark:border-mahoni-darkBorder bg-slate-50/50 dark:bg-mahoni-darkSurface space-y-3">
+                <div>
+                  <p class="text-xs font-extrabold text-slate-900 dark:text-white">Transfer Bank (Virtual Account)</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih bank untuk generate Virtual Account</p>
+                </div>
+                <input type="hidden" id="vaBankSelect" value="BTN Virtual Account" />
+                <div id="vaBankGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" data-bank="BTN Virtual Account" onclick="selectVaBank('BTN Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border-2 border-[#00A86B] bg-[#EBF9F3] dark:bg-emerald-950/60 dark:border-emerald-500 text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-black text-sm tracking-tight text-[#00529C] dark:text-sky-400">bt<span class="text-[#F37021] dark:text-amber-400">n</span></span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">BTN</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge w-6 h-6 rounded-full bg-[#00A86B] text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="CIMB Virtual Account" onclick="selectVaBank('CIMB Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-black text-[9px] text-[#790008] dark:text-rose-400">CIMB</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">CIMB</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="DANAMON Virtual Account" onclick="selectVaBank('DANAMON Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex flex-col items-center justify-center shrink-0 px-1">
+                        <span class="w-7 h-1 rounded-full bg-[#007A33] mb-0.5"></span>
+                        <span class="font-bold text-[7px] text-[#007A33] dark:text-emerald-400 leading-none">Danamon</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">DANAMON</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="BNC Virtual Account" onclick="selectVaBank('BNC Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex flex-col items-center justify-center shrink-0 overflow-hidden">
+                        <span class="w-full bg-[#FFD100] text-[#1E293B] font-black text-[7.5px] text-center py-0.5">BNC</span>
+                        <span class="text-[6.5px] font-bold text-slate-500 dark:text-slate-400 py-0.5">BC</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">BNC</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="BNI Virtual Account" onclick="selectVaBank('BNI Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-black text-[10px] text-[#005E6A] dark:text-cyan-400">BNI</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">BNI</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="BRI Virtual Account" onclick="selectVaBank('BRI Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex flex-col items-center justify-center shrink-0 px-1">
+                        <span class="font-black text-[8px] text-[#00529C] dark:text-sky-400">BRI</span>
+                        <span class="text-[6px] font-bold text-slate-400">BAIKOM</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">BRI</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="MANDIRI Virtual Account" onclick="selectVaBank('MANDIRI Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex flex-col items-center justify-center shrink-0 px-1">
+                        <span class="font-extrabold text-[8px] text-[#003D79] dark:text-blue-400">mandiri</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">MANDIRI</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="BSI Virtual Account" onclick="selectVaBank('BSI Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-black text-[9px] text-[#00A39D] dark:text-emerald-400">BSI</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">BSI</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="MAYBANK Virtual Account" onclick="selectVaBank('MAYBANK Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-bold text-[7.5px] text-[#1E293B] dark:text-slate-200">Maybank</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">MAYBANK</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+
+                  <button type="button" data-bank="PERMATA Virtual Account" onclick="selectVaBank('PERMATA Virtual Account')" class="va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-12 h-9 rounded-xl bg-white dark:bg-mahoni-darkSurface border border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-center shrink-0 px-1">
+                        <span class="font-bold text-[7px] text-[#0072CE] dark:text-sky-400">PermataBank</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">PERMATA</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">Virtual Account</p>
+                      </div>
+                    </div>
+                    <span class="va-check-badge hidden w-6 h-6 rounded-full bg-[#00A86B] text-white items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" data-pay="Kartu Kredit / Debit (Visa & Mastercard)" onclick="selectPaymentMethod('Kartu Kredit / Debit (Visa & Mastercard)')" class="pay-method-card w-full text-left p-3 rounded-xl border-2 border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-8 rounded-lg bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200 dark:border-mahoni-darkBorder flex items-center justify-center gap-1 shrink-0 px-1">
+                  <span class="font-black italic text-[8px] text-blue-800 dark:text-blue-400">VISA</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-slate-900 dark:text-white truncate">Visa / Mastercard</p>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Kartu Kredit & Debit</p>
+                </div>
+              </div>
+              <span class="pay-radio w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-transparent shrink-0"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- KANAN: RINGKASAN PEMESANAN -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-[96px]">
+        <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-5 sm:p-6 shadow-card space-y-4">
+          <div class="border-b border-slate-200/80 dark:border-mahoni-darkBorder pb-3">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Ringkasan Pemesanan</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Periksa kembali detail pesanan dan rincian biaya Anda</p>
+          </div>
+
+          <!-- DETAIL TRANSAKSI -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200/70 dark:border-mahoni-darkBorder space-y-2 text-xs">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-mahoni-green dark:text-emerald-400">DETAIL TRANSAKSI</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400">Order ID</span>
+              <span id="summaryOrderId" class="font-extrabold text-slate-900 dark:text-white tabular-nums">-</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400">Tanggal Transaksi</span>
+              <span id="summaryBookingDate" class="font-bold text-slate-900 dark:text-white">-</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 dark:text-slate-400">Status</span>
+              <span id="summaryPaymentStatus" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">Pending</span>
+            </div>
+          </div>
+
+          <!-- DETAIL PEMESAN -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200/70 dark:border-mahoni-darkBorder space-y-2 text-xs">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-mahoni-green dark:text-emerald-400">DETAIL PEMESAN</p>
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Nama</span>
+                <span id="summaryCustomerName" class="font-bold text-slate-900 dark:text-white text-right">-</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Email</span>
+                <span id="summaryCustomerEmail" class="font-semibold text-slate-800 dark:text-slate-200 text-right truncate">-</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 dark:text-slate-400">Nomor Telepon</span>
+                <span id="summaryCustomerPhone" class="font-bold text-slate-900 dark:text-white text-right tabular-nums">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETAIL PROPERTI -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200/70 dark:border-mahoni-darkBorder space-y-1.5 text-xs">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-mahoni-green dark:text-emerald-400">DETAIL PROPERTI</p>
+            <p id="summaryPropertyTitle" class="font-extrabold text-slate-900 dark:text-white text-sm">Ulin Mahoni Padel Arena</p>
+            <p id="summaryPropertyType" class="text-slate-500 dark:text-slate-400 text-[11px]">-</p>
+          </div>
+
+          <!-- DURASI BERMAIN -->
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200/70 dark:border-mahoni-darkBorder space-y-1.5 text-xs">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-mahoni-green dark:text-emerald-400">DURASI BERMAIN</p>
+            <div class="flex items-center justify-between text-slate-700 dark:text-slate-300">
+              <span>Durasi:</span>
+              <span id="summaryPlayDuration" class="font-extrabold text-slate-900 dark:text-white">-</span>
+            </div>
+          </div>
+
+          <!-- RINCIAN HARGA -->
+          <div class="space-y-2 pt-1">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">RINCIAN HARGA</p>
+            <div id="paymentBreakdownRows" class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 border-b border-slate-200/80 dark:border-mahoni-darkBorder pb-3 tabular-nums"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-white">Grand Total</p>
+            </div>
+            <p id="bookingTotalPrice" class="text-xl font-extrabold text-mahoni-green dark:text-emerald-400 whitespace-nowrap tabular-nums">Rp 0</p>
+          </div>
+
+          <div id="sportPolicyNotice" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-[11px] text-amber-900 dark:text-amber-200 space-y-0.5">
+            <p class="font-bold">⚠️ Ketentuan Booking: Tidak Berlaku Refund</p>
+            <p class="text-[10px] opacity-90">Pembayaran tidak dapat dibatalkan (Non-Refundable). Tersedia fasilitas reschedule maksimal 1x paling lambat H-1.</p>
+          </div>
+
+          <button id="confirmBookingBtn" type="submit" class="w-full py-4 px-6 rounded-xl bg-mahoni-green hover:bg-mahoni-greenHover text-white text-sm font-bold shadow-md">Konfirmasi & Bayar Sekarang</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== "PEMESANAN SAYA" PAGE VIEW ==================== -->
+  <div id="myBookingsPageView" class="hidden relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <div>
+        <button type="button" onclick="closeMyBookingsPage()" class="inline-flex items-center gap-2 text-xs font-bold text-mahoni-green dark:text-emerald-400 hover:underline mb-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          <span>Kembali ke Beranda / Katalog</span>
+        </button>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Pemesanan Saya</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Kelola reservasi kamar, status pembayaran, dan lakukan Self Check-In mandiri di sini.</p>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/90 dark:border-mahoni-darkBorder rounded-2xl p-4 sm:p-8 shadow-card space-y-6">
+      
+      <!-- Tabs Navigation (Rata Tengah) -->
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 border-b border-slate-200 dark:border-mahoni-darkBorder pb-3 text-xs sm:text-sm font-bold text-center">
+        <button type="button" onclick="switchBookingTab('semua')" id="tabSemua" class="text-mahoni-green dark:text-emerald-400 border-b-2 border-mahoni-green dark:border-emerald-400 pb-2">Semua Pemesanan</button>
+        <button type="button" onclick="switchBookingTab('aktif')" id="tabAktif" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white pb-2">Pemesanan Aktif & Mendatang</button>
+        <button type="button" onclick="switchBookingTab('selesai')" id="tabSelesai" class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white pb-2">Pemesanan Selesai</button>
+      </div>
+
+      <!-- Table Container -->
+      <div class="bg-white dark:bg-mahoni-darkCard border border-slate-200/80 dark:border-mahoni-darkBorder rounded-2xl overflow-x-auto shadow-xs">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-mahoni-darkBorder text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400 bg-slate-50/70 dark:bg-mahoni-darkSurface">
+              <th class="py-3.5 px-4">ID PEMESANAN</th>
+              <th class="py-3.5 px-4">PROPERTI</th>
+              <th class="py-3.5 px-4">CHECK-IN - OUT</th>
+              <th class="py-3.5 px-4">JUMLAH DIBAYAR</th>
+              <th class="py-3.5 px-4">STATUS</th>
+              <th class="py-3.5 px-4 text-right">AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="myBookingsTableBody" class="divide-y divide-slate-100 dark:divide-mahoni-darkBorder text-xs">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RESCHEDULE ==================== -->
+  <div id="rescheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+    <div class="bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-mahoni-darkBorder">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 mb-1">KESEMPATAN RESCHEDULE 1X</span>
+          <h3 id="rescheduleVenueTitle" class="text-base font-bold text-slate-900 dark:text-white">Reschedule Jadwal Lapangan</h3>
+          <p id="rescheduleCurrentInfo" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeRescheduleModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-mahoni-darkSurface text-slate-500 dark:text-slate-400 flex items-center justify-center">✕</button>
+      </div>
+
+      <form onsubmit="submitReschedule(event)" class="mt-4 space-y-4">
+        <div>
+          <label for="rescheduleCourtSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Lapangan / Court</label>
+          <select id="rescheduleCourtSelect" onchange="renderRescheduleSlots()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none"></select>
+        </div>
+        <div>
+          <label for="rescheduleDateInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Pilih Tanggal Baru</label>
+          <input id="rescheduleDateInput" type="date" required onchange="renderRescheduleSlots()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-mahoni-darkBorder bg-slate-50 dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-800 dark:text-slate-100 dark:[color-scheme:dark] focus:outline-none" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Pilih Jam Mulai Baru (<span id="rescheduleDurationLabel">1 Jam</span>)</label>
+            <span class="text-[10px] font-semibold text-rose-600 dark:text-rose-400">Merah = Terbooking</span>
+          </div>
+          <div id="rescheduleRangeBanner" class="mb-2 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-mahoni-green dark:text-emerald-300">Jadwal baru: -</div>
+          <div id="rescheduleSlotGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeRescheduleModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-mahoni-darkSurface text-xs font-semibold text-slate-700 dark:text-slate-200">Batal</button>
+          <button id="confirmRescheduleBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-mahoni-green hover:bg-mahoni-greenHover text-white text-xs font-bold shadow-sm">Simpan Jadwal Baru (1x)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL & TOAST ==================== -->
+  <div id="genericModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder rounded-3xl max-w-md w-full shadow-2xl p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-mahoni-darkBorder">
+        <h3 id="genericModalTitle" class="text-base font-bold text-slate-900 dark:text-white">Judul</h3>
+        <button type="button" onclick="closeGenericModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-mahoni-darkSurface text-slate-500 dark:text-slate-400 flex items-center justify-center">✕</button>
+      </div>
+      <div id="genericModalBody" class="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-emerald-950 text-white border border-slate-700 shadow-xl text-xs font-medium max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">Notifikasi</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const sportHourlySlots = [
+      '08:00', '09:00', '10:00', '11:00', '12:00',
+      '13:00', '14:00', '15:00', '16:00', '17:00',
+      '18:00', '19:00', '20:00', '21:00', '22:00'
+    ];
+
+    const catalogData = [
+      {
+        id: 'spt-1',
+        title: 'Ulin Mahoni Padel Arena (Bogor)',
+        category: 'Sport',
+        sportType: '',
+        isNew: true,
+        city: 'Bogor',
+        address: 'Jl. Puri Indah Raya No. 18, Bogor',
+        price: 180000,
+        originalPrice: 225000,
+        discountLabel: 'DISKON 20%',
+        unitLabel: '/ jam',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=900&q=80',
+        facilities: [],
+        courts: ['Court 1 - Blue Padel', 'Court 2 - Red Padel'],
+        slots: sportHourlySlots
+      },
+      {
+        id: 'spt-2',
+        title: 'Mahoni Mini Soccer & Futsal Park',
+        category: 'Sport',
+        sportType: '',
+        isNew: true,
+        city: 'Bogor',
+        address: 'Jl. Pajajaran Indah V No. 42, Bogor',
+        price: 250000,
+        originalPrice: 300000,
+        discountLabel: 'PROMO 15%',
+        unitLabel: '/ jam',
+        rating: '4.8',
+        image: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80',
+        facilities: [],
+        courts: ['Court 1 - Blue Padel', 'Court 2 - Red Padel'],
+        slots: sportHourlySlots
+      },
+      {
+        id: 'spt-3',
+        title: 'Tabanan Wellness & Badminton Hall',
+        category: 'Sport',
+        sportType: '',
+        isNew: true,
+        city: 'Tabanan',
+        address: 'Jl. Bypass Kediri No. 88, Tabanan',
+        price: 95000,
+        originalPrice: 120000,
+        discountLabel: 'HEMAT 20%',
+        unitLabel: '/ jam',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=80',
+        facilities: [],
+        courts: ['Court 1 - Blue Padel', 'Court 2 - Red Padel'],
+        slots: sportHourlySlots
+      },
+      {
+        id: 'spt-4',
+        title: 'Pontianak Mahoni Basketball & Squash',
+        category: 'Sport',
+        sportType: '',
+        isNew: true,
+        city: 'Pontianak',
+        address: 'Jl. Ahmad Yani II No. 15, Pontianak',
+        price: 200000,
+        originalPrice: 250000,
+        discountLabel: 'DISKON 20%',
+        unitLabel: '/ jam',
+        rating: '4.7',
+        image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80',
+        facilities: [],
+        courts: ['Court 1 - Blue Padel', 'Court 2 - Red Padel'],
+        slots: sportHourlySlots
+      },
+      {
+        id: 'spt-5',
+        title: 'Kendari Coastal Sport Hub & Lap Pool',
+        category: 'Sport',
+        sportType: '',
+        isNew: true,
+        city: 'Kendari',
+        address: 'Jl. Edi Sabara Bay No. 10, Kendari',
+        price: 110000,
+        originalPrice: 140000,
+        discountLabel: 'PROMO 21%',
+        unitLabel: '/ jam',
+        rating: '4.8',
+        image: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=900&q=80',
+        facilities: [],
+        courts: ['Court 1 - Blue Padel', 'Court 2 - Red Padel'],
+        slots: sportHourlySlots
+      },
+      {
+        id: 'kos-1',
+        title: 'KOST 1 — Mahoni Exclusive Bogor',
+        category: 'Kos',
+        isNew: false,
+        city: 'Bogor',
+        address: 'Bogor Tengah, Kota Bogor',
+        price: 2500000,
+        originalPrice: 2900000,
+        discountLabel: 'DISKON KOS 14%',
+        unitLabel: '/ bulan',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80',
+        facilities: ['WiFi Cepat', 'Kamar Mandi Dalam', 'Keamanan 24 Jam'],
+        courts: ['Tipe Standard', 'Tipe Deluxe Balcony']
+      },
+      {
+        id: 'kos-2',
+        title: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        isNew: false,
+        city: 'Jakarta Barat',
+        address: 'Grogol Petamburan, Jakarta Barat',
+        price: 2030000,
+        originalPrice: 2400000,
+        discountLabel: 'SPECIAL DEAL',
+        unitLabel: '/ bulan',
+        rating: '5.0',
+        image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80',
+        facilities: ['Parkir Luas', 'Laundry Gratis', 'Kedai Kopi'],
+        courts: ['Standar', 'Superior']
+      },
+      {
+        id: 'apt-1',
+        title: 'Mahoni Central Park Sky Apartment',
+        category: 'Apartemen',
+        isNew: false,
+        city: 'Jakarta Barat',
+        address: 'Tanjung Duren, Jakarta Barat',
+        price: 750000,
+        originalPrice: null,
+        discountLabel: null,
+        unitLabel: '/ malam',
+        rating: '4.8',
+        image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80',
+        facilities: ['Swimming Pool', 'Gym Access', 'Direct Mall'],
+        courts: ['Studio Suite', '2 Bedroom City View']
+      },
+      {
+        id: 'vil-1',
+        title: 'Villa Resvara Svana Bali',
+        category: 'Villa',
+        isNew: false,
+        city: 'Tabanan',
+        address: 'Kediri, Kabupaten Tabanan, Bali',
+        price: 1450000,
+        originalPrice: null,
+        discountLabel: null,
+        unitLabel: '/ malam',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80',
+        facilities: ['Private Pool', 'Sawah View', 'Floating Breakfast'],
+        courts: ['1BR Private Pool Villa', '2BR Royal Garden Villa']
+      },
+      {
+        id: 'htl-1',
+        title: 'Ulin Mahoni Kapuas Boutique Hotel',
+        category: 'Hotel',
+        isNew: false,
+        city: 'Pontianak',
+        address: 'Pontianak Selatan, Pontianak',
+        price: 580000,
+        originalPrice: null,
+        discountLabel: null,
+        unitLabel: '/ malam',
+        rating: '4.8',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        facilities: ['Sarapan Pagi', 'Meeting Room', 'Airport Shuttle'],
+        courts: ['Superior Twin', 'Executive King']
+      },
+      {
+        id: 'htl-2',
+        title: 'Ulin Mahoni Kendari Bay Hotel',
+        category: 'Hotel',
+        isNew: false,
+        city: 'Kendari',
+        address: 'Mandonga, Kota Kendari',
+        price: 620000,
+        originalPrice: null,
+        discountLabel: null,
+        unitLabel: '/ malam',
+        rating: '4.7',
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+        facilities: ['Ocean View', 'Restoran', 'Free WiFi'],
+        courts: ['Deluxe Sea View', 'Junior Suite']
+      }
+    ];
+
+    let selectedCategory = 'Semua';
+    let selectedLocation = 'Semua Kota';
+    let currentLang = 'ID';
+    let isHeroMotionPaused = false;
+    let activeBookingItem = null;
+    let activeDraftOrderId = '';
+    let selectedTimeSlot = '08:00';
+    let selectedSportDuration = 1;
+    let selectedPaymentMethod = 'QRIS';
+    let appliedVoucher = null;
+    let rescheduleTargetCode = null;
+    let rescheduleSelectedSlot = '08:00';
+    let currentBookingTab = 'semua';
+
+    const validVouchers = {
+      MAHONI10: { code: 'MAHONI10', type: 'percent', value: 10, label: 'Diskon 10%' },
+      SPORT20K: { code: 'SPORT20K', type: 'fixed', value: 20000, label: 'Potongan Rp 20.000' },
+      ULINBARU: { code: 'ULINBARU', type: 'percent', value: 15, label: 'Promo Member Baru 15%' }
+    };
+
+    let userBookings = [
+      {
+        code: 'UMH-261117756K2',
+        itemId: 'kos-2',
+        venueTitle: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        city: 'Jakarta Barat',
+        court: '108',
+        date: '2026-11-17',
+        checkoutDate: '2026-12-17',
+        duration: 1,
+        scheduleText: '1 Bulan',
+        customerName: 'Alvan Tobing',
+        customerEmail: 'alvan.tobing@ulinmahoni.com',
+        customerPhone: '081288904412',
+        paymentMethod: 'Virtual Account by DOKU (BTN)',
+        paymentStatus: 'Dibatalkan',
+        totalPrice: 'Rp 2.030.000',
+        rescheduled: false,
+        nonRefundable: false,
+        createdAt: '2026-11-17T11:51:00Z',
+        tabType: 'aktif'
+      },
+      {
+        code: 'UMH-261114969K2',
+        itemId: 'kos-2',
+        venueTitle: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        city: 'Jakarta Barat',
+        court: '215',
+        date: '2026-11-14',
+        checkoutDate: '2026-12-14',
+        duration: 1,
+        scheduleText: '1 Bulan',
+        customerName: 'Alvan Tobing',
+        customerEmail: 'alvan.tobing@ulinmahoni.com',
+        customerPhone: '081288904412',
+        paymentMethod: 'QRIS',
+        paymentStatus: 'Dibatalkan',
+        totalPrice: 'Rp 2.030.000',
+        rescheduled: false,
+        nonRefundable: false,
+        createdAt: '2026-11-14T09:14:00Z',
+        tabType: 'aktif'
+      },
+      {
+        code: 'UMH-261114545K2',
+        itemId: 'kos-2',
+        venueTitle: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        city: 'Jakarta Barat',
+        court: '215',
+        date: '2026-11-16',
+        checkoutDate: '2027-01-16',
+        duration: 2,
+        scheduleText: '2 Bulan',
+        customerName: 'Alvan Tobing',
+        customerEmail: 'alvan.tobing@ulinmahoni.com',
+        customerPhone: '081288904412',
+        paymentMethod: 'Virtual Account by DOKU (BCA)',
+        paymentStatus: 'Dibatalkan',
+        totalPrice: 'Rp 4.030.000',
+        rescheduled: false,
+        nonRefundable: false,
+        createdAt: '2026-11-14T09:09:00Z',
+        tabType: 'aktif'
+      },
+      {
+        code: 'UMH-261112992K2',
+        itemId: 'kos-2',
+        venueTitle: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        city: 'Jakarta Barat',
+        court: '215',
+        date: '2026-11-12',
+        checkoutDate: '2027-01-12',
+        duration: 2,
+        scheduleText: '2 Bulan',
+        customerName: 'Alvan Tobing',
+        customerEmail: 'alvan.tobing@ulinmahoni.com',
+        customerPhone: '081288904412',
+        paymentMethod: 'Virtual Account by DOKU (Mandiri)',
+        paymentStatus: 'Kadaluarsa',
+        totalPrice: 'Rp 4.030.000',
+        rescheduled: false,
+        nonRefundable: false,
+        createdAt: '2026-11-12T15:05:00Z',
+        tabType: 'selesai'
+      },
+      {
+        code: 'UMH-261112021K2',
+        itemId: 'kos-2',
+        venueTitle: 'KOST 2 — Jelambar Madya Residence',
+        category: 'Kos',
+        city: 'Jakarta Barat',
+        court: '215',
+        date: '2026-11-12',
+        checkoutDate: '2026-12-12',
+        duration: 1,
+        scheduleText: '1 Bulan',
+        customerName: 'Alvan Tobing',
+        customerEmail: 'alvan.tobing@ulinmahoni.com',
+        customerPhone: '081288904412',
+        paymentMethod: 'Virtual Account by DOKU (BNI)',
+        paymentStatus: 'Dibatalkan',
+        totalPrice: 'Rp 2.030.000',
+        rescheduled: false,
+        nonRefundable: false,
+        createdAt: '2026-11-12T15:02:00Z',
+        tabType: 'selesai'
+      }
+    ];
+
+    let blockedSlotsRegistry = {};
+    let registeredUsers = [];
+    let currentUser = null;
+
+    const defaultDemoUser = {
+      name: 'Alvan Tobing',
+      email: 'alvan.tobing@ulinmahoni.com',
+      phone: '081288904412'
+    };
+
+    try {
+      const saved = localStorage.getItem('ulin_mahoni_bookings_sample');
+      if (saved) {
+        userBookings = JSON.parse(saved);
+      } else {
+        localStorage.setItem('ulin_mahoni_bookings_sample', JSON.stringify(userBookings));
+      }
+    } catch (err) {}
+
+    try {
+      registeredUsers = [defaultDemoUser];
+      currentUser = defaultDemoUser;
+    } catch (err) {}
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      syncAuthUserUI();
+
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const todayISO = today.toISOString().split('T')[0];
+      const tomorrowISO = tomorrow.toISOString().split('T')[0];
+
+      const checkinEl = document.getElementById('searchCheckin');
+      const checkoutEl = document.getElementById('searchCheckout');
+      const bookingDateEl = document.getElementById('bookingDate');
+
+      if (checkinEl) { checkinEl.min = todayISO; checkinEl.value = todayISO; }
+      if (checkoutEl) { checkoutEl.min = todayISO; checkoutEl.value = tomorrowISO; }
+      if (bookingDateEl) { bookingDateEl.min = todayISO; bookingDateEl.value = todayISO; }
+
+      renderCatalog();
+      updateBookingBadge();
+    });
+
+    function syncAuthUserUI() {
+      const guestBtns = document.getElementById('guestAuthButtons');
+      const profilePill = document.getElementById('userProfilePill');
+      const navName = document.getElementById('navUserName');
+      const sumName = document.getElementById('summaryCustomerName');
+      const sumEmail = document.getElementById('summaryCustomerEmail');
+      const sumPhone = document.getElementById('summaryCustomerPhone');
+
+      if (currentUser) {
+        if (guestBtns) guestBtns.classList.add('hidden');
+        if (profilePill) profilePill.classList.remove('hidden');
+        if (navName) navName.textContent = currentUser.name;
+        if (sumName) sumName.textContent = currentUser.name;
+        if (sumEmail) sumEmail.textContent = currentUser.email;
+        if (sumPhone) sumPhone.textContent = currentUser.phone;
+      }
+    }
+
+    function openAccountModal() {
+      if (!currentUser) return;
+      document.getElementById('genericModalTitle').textContent = 'Data Akun Login Anda';
+      document.getElementById('genericModalBody').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-mahoni-darkSurface border border-slate-200 dark:border-mahoni-darkBorder space-y-2 text-xs">
+          <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Nama Lengkap</span><span class="font-bold text-slate-900 dark:text-white">${currentUser.name}</span></div>
+          <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Email</span><span class="font-semibold text-slate-800 dark:text-slate-200">${currentUser.email}</span></div>
+          <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">No. WhatsApp</span><span class="font-bold text-slate-900 dark:text-white">${currentUser.phone}</span></div>
+        </div>
+      `;
+      const modal = document.getElementById('genericModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('ulin_mahoni_theme');
+      if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('ulin_mahoni_theme', isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Mode Malam diaktifkan 🌙' : 'Mode Siang diaktifkan ☀️');
+    }
+
+    function toggleHeroMotion() {
+      const heroImg = document.getElementById('heroImage');
+      const pauseSvg = document.getElementById('pauseSvg');
+      const playSvg = document.getElementById('playSvg');
+      isHeroMotionPaused = !isHeroMotionPaused;
+      heroImg.classList.toggle('hero-paused', isHeroMotionPaused);
+      pauseSvg.classList.toggle('hidden', isHeroMotionPaused);
+      playSvg.classList.toggle('hidden', !isHeroMotionPaused);
+    }
+
+    function getRegistryKey(itemId, court, dateStr) { return `${itemId}|${court}|${dateStr}`; }
+    function getBlockedHours(itemId, court, dateStr, ignoreHours = []) {
+      const key = getRegistryKey(itemId, court, dateStr);
+      const prebookedDefaults = ['08:00', '11:00', '14:00', '20:00'];
+      const fromRegistry = Array.from(new Set([...prebookedDefaults, ...(blockedSlotsRegistry[key] || [])]));
+      const fromBookings = userBookings.filter(b => b.itemId === itemId && b.court === court && b.date === dateStr).flatMap(b => b.bookedHours || []);
+      return Array.from(new Set([...fromRegistry, ...fromBookings])).filter(h => !ignoreHours.includes(h));
+    }
+    function blockHoursInRegistry(itemId, court, dateStr, hours) {
+      const key = getRegistryKey(itemId, court, dateStr);
+      blockedSlotsRegistry[key] = Array.from(new Set([...(blockedSlotsRegistry[key] || []), ...hours]));
+    }
+    function releaseHoursInRegistry(itemId, court, dateStr, hours) {
+      const key = getRegistryKey(itemId, court, dateStr);
+      blockedSlotsRegistry[key] = (blockedSlotsRegistry[key] || []).filter(h => !hours.includes(h));
+    }
+    function computeConsecutiveHours(startSlot, durationHours) {
+      const startIdx = sportHourlySlots.indexOf(startSlot);
+      if (startIdx === -1 || startIdx + durationHours > sportHourlySlots.length) return null;
+      return sportHourlySlots.slice(startIdx, startIdx + durationHours);
+    }
+    function formatEndHour(startSlot, durationHours) {
+      const startHour = parseInt((startSlot || '08:00').split(':')[0], 10);
+      return `${String(startHour + durationHours).padStart(2, '0')}:00`;
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      const selectEl = document.getElementById('searchCategory');
+      if (selectEl) selectEl.value = cat;
+
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        const btnCat = btn.getAttribute('data-cat');
+        const isActive = btnCat === cat;
+        if (btnCat === 'Sport') {
+          btn.className = isActive ? 'cat-chip relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-mahoni-green text-white shadow-xs' : 'cat-chip relative inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-mahoni-green dark:text-emerald-300 border border-mahoni-green/30';
+        } else {
+          btn.className = isActive ? 'cat-chip px-4 py-2 rounded-full text-xs font-semibold bg-mahoni-green text-white shadow-xs' : 'cat-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700';
+        }
+      });
+
+      const isSport = cat === 'Sport';
+      document.getElementById('sportActiveTag').classList.toggle('hidden', !isSport);
+      document.getElementById('checkinLabel').textContent = isSport ? 'TANGGAL MAIN' : 'CHECK-IN';
+      document.getElementById('checkoutLabel').textContent = isSport ? 'TANGGAL SELESAI' : 'CHECK-OUT';
+      document.getElementById('searchBtnText').textContent = isSport ? 'Cari Arena Sport' : 'Cari Property';
+      if (isSport) document.getElementById('searchPeriod').value = 'Per Jam';
+
+      renderCatalog();
+    }
+
+    function selectPaymentMethod(methodName) {
+      selectedPaymentMethod = methodName;
+      document.getElementById('paymentMethod').value = methodName;
+      const dokuSelector = document.getElementById('dokuBankSelector');
+      const dokuWrapper = document.getElementById('dokuVaWrapper');
+      const isDoku = methodName === 'Virtual Account by DOKU';
+      dokuSelector.classList.toggle('hidden', !isDoku);
+      dokuWrapper.className = isDoku ? 'rounded-xl border-2 border-[#00A86B] dark:border-emerald-500 bg-[#EBF9F3]/30 dark:bg-emerald-950/20 overflow-hidden' : 'rounded-xl border-2 border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard overflow-hidden';
+
+      document.querySelectorAll('#paymentMethodCards > button[data-pay]').forEach(card => {
+        const isSelected = card.getAttribute('data-pay') === methodName;
+        const radio = card.querySelector('.pay-radio');
+        card.className = isSelected ? 'pay-method-card w-full text-left p-3 rounded-xl border-2 border-mahoni-green dark:border-emerald-500 bg-emerald-50/35 dark:bg-emerald-950/30 flex items-center justify-between gap-2.5' : 'pay-method-card w-full text-left p-3 rounded-xl border-2 border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard flex items-center justify-between gap-2.5';
+        if (radio) radio.className = isSelected ? 'pay-radio w-4 h-4 rounded-full border-4 border-mahoni-green dark:border-emerald-400 bg-white dark:bg-mahoni-darkCard shrink-0' : 'pay-radio w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-transparent shrink-0';
+      });
+    }
+
+    function selectVaBank(bankName) {
+      document.getElementById('vaBankSelect').value = bankName;
+      document.querySelectorAll('.va-bank-card').forEach(card => {
+        const isSelected = card.getAttribute('data-bank') === bankName;
+        const badge = card.querySelector('.va-check-badge');
+        card.className = isSelected ? 'va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border-2 border-[#00A86B] bg-[#EBF9F3] dark:bg-emerald-950/60 dark:border-emerald-500 text-left transition-all' : 'va-bank-card flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border border-slate-200 dark:border-mahoni-darkBorder bg-white dark:bg-mahoni-darkCard text-left transition-all';
+        if (badge) {
+          badge.classList.toggle('hidden', !isSelected);
+          badge.classList.toggle('flex', isSelected);
+        }
+      });
+    }
+
+    function syncCategoryFromSelect(val) {
+      selectCategory(val);
+    }
+
+    function selectLocation(loc) {
+      selectedLocation = loc;
+      document.querySelectorAll('.loc-chip').forEach(btn => {
+        const isActive = btn.getAttribute('data-loc') === loc;
+        btn.className = isActive ? 'loc-chip px-4 py-2 rounded-full text-xs font-semibold bg-mahoni-green text-white shadow-xs' : 'loc-chip px-4 py-2 rounded-full text-xs font-medium bg-slate-100 dark:bg-mahoni-darkSurface dark:text-slate-200 text-slate-700';
+      });
+      renderCatalog();
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      renderCatalog();
+      document.getElementById('listingSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Menampilkan hasil ${selectedCategory} di ${selectedLocation}`);
+    }
+
+    function resetFilters() {
+      selectCategory('Semua');
+      selectLocation('Semua Kota');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('propertyGrid');
+      const counter = document.getElementById('resultCounter');
+      const heading = document.getElementById('listingHeading');
+      const subheading = document.getElementById('listingSubheading');
+
+      const filtered = catalogData.filter(item => {
+        const matchCat = selectedCategory === 'Semua' || item.category === selectedCategory;
+        const matchLoc = selectedLocation === 'Semua Kota' || item.city === selectedLocation;
+        return matchCat && matchLoc;
+      });
+
+      counter.textContent = `${filtered.length} ${selectedCategory === 'Sport' ? 'Arena Tersedia' : 'Unit Tersedia'}`;
+
+      if (selectedCategory === 'Sport') {
+        heading.textContent = `New Sport Arena${selectedLocation !== 'Semua Kota' ? ` di ${selectedLocation}` : ''}`;
+        subheading.textContent = 'Pilih lapangan olahraga favorit Anda dan booking slot jam secara instan';
+      } else if (selectedCategory === 'Semua') {
+        heading.textContent = `Rekomendasi Properti & Sport Arena${selectedLocation !== 'Semua Kota' ? ` — ${selectedLocation}` : ''}`;
+        subheading.textContent = 'Menampilkan semua pilihan unit terbaik & lapangan olahraga siap booking';
+      } else {
+        heading.textContent = `Pilihan ${selectedCategory}${selectedLocation !== 'Semua Kota' ? ` di ${selectedLocation}` : ''}`;
+        subheading.textContent = `Daftar unit ${selectedCategory} terverifikasi oleh Ulin Mahoni`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white dark:bg-mahoni-darkCard border border-slate-200 dark:border-mahoni-darkBorder rounded-3xl p-10 text-center"><p class="text-base font-bold text-slate-800 dark:text-white">Belum ada unit ditemukan</p><button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-mahoni-green text-white text-xs font-bold">Tampilkan Semua</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSport = item.category === 'Sport';
+        const formattedPrice = new Intl.NumberFormat('id-ID').format(item.price);
+        const formattedOriginalPrice = item.originalPrice ? new Intl.NumberFormat('id-ID').format(item.originalPrice) : null;
+        
+        return `
+          <article class="group bg-white dark:bg-mahoni-darkCard border border-slate-100 dark:border-mahoni-darkBorder rounded-2xl overflow-hidden shadow-card dark:shadow-darkCard hover:-translate-y-1 transition-all flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-mahoni-darkSurface">
+              <img src="${item.image}" onerror="this.onerror=null; this.src='https://placehold.co/800x500/144D36/FFFFFF?text=${encodeURIComponent(item.title)}';" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 dark:bg-mahoni-darkCard dark:text-slate-100 text-slate-800">${item.category}</span>
+                ${item.discountLabel ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-500 text-slate-950 shadow-xs">🔥 ${item.discountLabel}</span>` : ''}
+              </div>
+              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-[11px] font-bold flex items-center gap-1"><span class="text-amber-400">★</span><span>${item.rating}</span></div>
+              <div class="absolute bottom-3 left-3 text-white text-xs font-semibold flex items-center gap-1">📍 ${item.city}</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-mahoni-green dark:group-hover:text-emerald-400 line-clamp-1">${item.title}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${item.address}</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100 dark:border-mahoni-darkBorder flex items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <span class="text-[10px] uppercase text-slate-400 block">Mulai dari</span>
+                  ${formattedOriginalPrice ? `<div class="text-[10px] text-slate-400 dark:text-slate-500 line-through leading-none">Rp ${formattedOriginalPrice}</div>` : ''}
+                  <div class="text-[12px] sm:text-[13px] font-extrabold text-mahoni-green dark:text-emerald-400 truncate tabular-nums">Rp ${formattedPrice} <span class="text-[10px] font-normal text-slate-500 dark:text-slate-400">${item.unitLabel}</span></div>
+                </div>
+                <button type="button" onclick="openBookingPage('${item.id}')" class="px-3 py-2 rounded-xl bg-mahoni-green hover:bg-mahoni-greenHover text-white text-xs font-bold shadow-sm shrink-0">${isSport ? 'Booking Lapangan' : 'Booking Sekarang'}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function generateOrderId(isSport) {
+      const now = new Date();
+      return `UMH-${isSport ? 'SPT' : 'PRP'}-${String(now.getFullYear()).slice(-2)}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}01PB`;
+    }
+
+    function openBookingPage(itemId) {
+      const item = catalogData.find(entry => entry.id === itemId);
+      if (!item) return;
+
+      activeBookingItem = item;
+      const isSport = item.category === 'Sport';
+      activeDraftOrderId = generateOrderId(isSport);
+
+      appliedVoucher = null;
+      document.getElementById('voucherCodeInput').value = '';
+      document.getElementById('voucherCodeInput').disabled = false;
+      document.getElementById('applyVoucherBtn').classList.remove('hidden');
+      document.getElementById('removeVoucherBtn').classList.add('hidden');
+      document.getElementById('voucherFeedback').classList.add('hidden');
+
+      document.getElementById('summaryPaymentStatus').textContent = 'Pending';
+      document.getElementById('summaryPaymentStatus').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+
+      document.getElementById('bookingItemId').value = item.id;
+      document.getElementById('pageModalCategoryBadge').textContent = isSport ? `RESERVASI SPORT` : `RESERVASI ${item.category.toUpperCase()}`;
+      document.getElementById('summaryPropertyTitle').textContent = item.title;
+      document.getElementById('summaryPropertyType').textContent = `${item.city}`;
+
+      const courtSelect = document.getElementById('bookingCourtSelect');
+      document.getElementById('modalCourtLabel').textContent = isSport ? 'Pilih Lapangan / Court' : 'Pilih Tipe Kamar / Unit';
+      courtSelect.innerHTML = item.courts.map(c => `<option value="${c}" class="dark:bg-mahoni-darkCard dark:text-slate-100">${c}</option>`).join('');
+
+      syncAuthUserUI();
+
+      const durationWrapper = document.getElementById('durationWrapper');
+      const sportDurationSection = document.getElementById('sportDurationSection');
+      const sportSlotSection = document.getElementById('sportSlotSection');
+      const sportAddonSection = document.getElementById('sportAddonSection');
+
+      document.getElementById('addonGearSelect').value = '0';
+      document.getElementById('addonRefreshmentSelect').value = '0';
+
+      if (isSport) {
+        durationWrapper.classList.add('hidden');
+        sportDurationSection.classList.remove('hidden');
+        sportSlotSection.classList.remove('hidden');
+        sportAddonSection.classList.remove('hidden');
+
+        selectedSportDuration = 1;
+        selectedTimeSlot = (item.slots && item.slots[0]) || '08:00';
+        renderSportDurationPills();
+        renderTimeSlots();
+      } else {
+        durationWrapper.classList.remove('hidden');
+        sportDurationSection.classList.add('hidden');
+        sportSlotSection.classList.add('hidden');
+        sportAddonSection.classList.add('hidden');
+
+        const durSelect = document.getElementById('bookingDuration');
+        const unitText = item.category === 'Kos' ? 'Bulan' : 'Malam';
+        document.getElementById('bookingDurationLabel').textContent = `Durasi (${unitText})`;
+        durSelect.innerHTML = [1, 2, 3, 6, 12].map(n => `<option value="${n}" class="dark:bg-mahoni-darkCard dark:text-slate-100">${n} ${unitText}</option>`).join('');
+      }
+
+      selectPaymentMethod('QRIS');
+      recalculateBookingTotal();
+
+      document.getElementById('mainCatalogView').classList.add('hidden');
+      document.getElementById('beranda').classList.add('hidden');
+      document.getElementById('bookingPageView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeBookingPage() {
+      document.getElementById('bookingPageView').classList.add('hidden');
+      document.getElementById('mainCatalogView').classList.remove('hidden');
+      document.getElementById('beranda').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleCourtOrDateChange() {
+      if (!activeBookingItem) return;
+      if (activeBookingItem.category === 'Sport') renderTimeSlots();
+      recalculateBookingTotal();
+    }
+
+    function renderSportDurationPills() {
+      const container = document.getElementById('sportDurationPills');
+      const badge = document.getElementById('sportDurationBadge');
+      if (badge) badge.textContent = `${selectedSportDuration} Jam`;
+      if (!container) return;
+
+      container.innerHTML = [1, 2, 3, 4, 5, 6].map(hrs => {
+        const isSelected = selectedSportDuration === hrs;
+        return `<button type="button" onclick="selectSportDuration(${hrs})" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${isSelected ? 'bg-mahoni-green text-white border-mahoni-green shadow-xs' : 'bg-slate-50 dark:bg-mahoni-darkSurface dark:border-mahoni-darkBorder dark:text-slate-200 text-slate-700 border-slate-200'}">${hrs} Jam</button>`;
+      }).join('');
+    }
+
+    function selectSportDuration(hours) {
+      selectedSportDuration = Math.max(1, Math.min(15, hours));
+      renderSportDurationPills();
+      renderTimeSlots();
+      recalculateBookingTotal();
+    }
+
+    function adjustSportDuration(delta) {
+      const next = selectedSportDuration + delta;
+      if (next >= 1 && next <= 15) selectSportDuration(next);
+    }
+
+    function renderTimeSlots() {
+      if (!activeBookingItem || activeBookingItem.category !== 'Sport') return;
+
+      const grid = document.getElementById('timeSlotGrid');
+      const court = document.getElementById('bookingCourtSelect').value;
+      const dateStr = document.getElementById('bookingDate').value;
+      const blockedHours = getBlockedHours(activeBookingItem.id, court, dateStr);
+      const slots = activeBookingItem.slots || sportHourlySlots;
+
+      const currentBlock = computeConsecutiveHours(selectedTimeSlot, selectedSportDuration);
+      if (!currentBlock || currentBlock.some(h => blockedHours.includes(h))) {
+        const firstAvailable = slots.find(s => {
+          const seq = computeConsecutiveHours(s, selectedSportDuration);
+          return seq && !seq.some(h => blockedHours.includes(h));
+        });
+        if (firstAvailable) selectedTimeSlot = firstAvailable;
+      }
+
+      const activeRange = computeConsecutiveHours(selectedTimeSlot, selectedSportDuration) || [];
+      const hasConflict = activeRange.length === 0 || activeRange.some(h => blockedHours.includes(h));
+
+      document.getElementById('slotRangeText').textContent = hasConflict ? `Durasi ${selectedSportDuration} Jam tidak tersedia` : `Jadwal dipilih: ${selectedTimeSlot} – ${formatEndHour(selectedTimeSlot, selectedSportDuration)} (${selectedSportDuration} Jam)`;
+      document.getElementById('bookedAlertNotice').classList.toggle('hidden', !hasConflict);
+
+      grid.innerHTML = slots.map(slot => {
+        const isHourBooked = blockedHours.includes(slot);
+        const seqForThisStart = computeConsecutiveHours(slot, selectedSportDuration);
+        const cannotFit = !seqForThisStart || seqForThisStart.some(h => blockedHours.includes(h));
+        const isInRange = !hasConflict && activeRange.includes(slot);
+
+        if (isHourBooked) {
+          return `
+            <button type="button" onclick="showToast('Jam ${slot} sudah terbooking')" class="py-2 px-1.5 rounded-xl text-center border border-rose-200 bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:border-rose-800 dark:text-rose-400 cursor-not-allowed flex flex-col items-center justify-center leading-tight">
+              <span class="text-xs font-bold line-through text-rose-600 dark:text-rose-400 tabular-nums">${slot}</span>
+              <span class="text-[9px] font-extrabold uppercase tracking-tight">Terbooking</span>
+            </button>
+          `;
+        }
+        return `<button type="button" onclick="selectTimeSlot('${slot}')" class="py-2 px-1.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center justify-center ${isInRange ? 'bg-mahoni-green text-white border-mahoni-green shadow-xs' : cannotFit ? 'bg-slate-100 dark:bg-mahoni-darkSurface dark:border-mahoni-darkBorder text-slate-400 dark:text-slate-500' : 'bg-slate-50 dark:bg-mahoni-darkSurface dark:border-mahoni-darkBorder dark:text-slate-200 text-slate-700 hover:border-mahoni-green'}"><span>${slot}</span></button>`;
+      }).join('');
+    }
+
+    function selectTimeSlot(slot) {
+      selectedTimeSlot = slot;
+      renderTimeSlots();
+      recalculateBookingTotal();
+    }
+
+    function quickFillVoucher(code) {
+      document.getElementById('voucherCodeInput').value = code;
+      applyVoucherCode();
+    }
+
+    function applyVoucherCode() {
+      const input = document.getElementById('voucherCodeInput');
+      const feedback = document.getElementById('voucherFeedback');
+      const rawCode = input.value.trim().toUpperCase();
+      const found = validVouchers[rawCode];
+      if (!found) {
+        feedback.textContent = `Kode voucher "${rawCode}" tidak valid.`;
+        feedback.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      appliedVoucher = found;
+      input.disabled = true;
+      document.getElementById('applyVoucherBtn').classList.add('hidden');
+      document.getElementById('removeVoucherBtn').classList.remove('hidden');
+      feedback.textContent = `✓ Voucher ${found.code} aktif!`;
+      feedback.className = 'text-[11px] font-semibold text-mahoni-green dark:text-emerald-400';
+      feedback.classList.remove('hidden');
+      recalculateBookingTotal();
+      showToast(`Voucher ${found.code} aktif!`);
+    }
+
+    function removeVoucherCode() {
+      appliedVoucher = null;
+      const input = document.getElementById('voucherCodeInput');
+      input.value = '';
+      input.disabled = false;
+      document.getElementById('applyVoucherBtn').classList.remove('hidden');
+      document.getElementById('removeVoucherBtn').classList.add('hidden');
+      document.getElementById('voucherFeedback').classList.add('hidden');
+      recalculateBookingTotal();
+      showToast('Voucher dihapus.');
+    }
+
+    function recalculateBookingTotal() {
+      if (!activeBookingItem) return;
+      const isSport = activeBookingItem.category === 'Sport';
+      const dateStr = document.getElementById('bookingDate').value;
+      const duration = isSport ? selectedSportDuration : parseInt(document.getElementById('bookingDuration').value || '1', 10);
+
+      document.getElementById('summaryOrderId').textContent = activeDraftOrderId;
+      document.getElementById('summaryBookingDate').textContent = dateStr;
+      document.getElementById('summaryPlayDuration').textContent = isSport ? `${duration} Jam (${selectedTimeSlot} – ${formatEndHour(selectedTimeSlot, duration)})` : `${duration} ${activeBookingItem.category === 'Kos' ? 'Bulan' : 'Malam'}`;
+
+      const baseSubtotal = activeBookingItem.price * duration;
+      const addonGear = isSport ? parseInt(document.getElementById('addonGearSelect').value || '0', 10) : 0;
+      const addonDrink = isSport ? parseInt(document.getElementById('addonRefreshmentSelect').value || '0', 10) : 0;
+      const serviceFee = 30000;
+      const gross = baseSubtotal + addonGear + addonDrink + serviceFee;
+
+      let discount = 0;
+      if (appliedVoucher) {
+        discount = appliedVoucher.type === 'percent' ? Math.round((baseSubtotal * appliedVoucher.value) / 100) : Math.min(baseSubtotal, appliedVoucher.value);
+      }
+
+      const grandTotal = Math.max(0, gross - discount);
+      const fmt = num => `Rp ${new Intl.NumberFormat('id-ID').format(num)}`;
+
+      let rowsHtml = `<div class="flex items-center justify-between"><span>Sewa Unit</span><span class="font-bold text-slate-800 dark:text-slate-100">${fmt(baseSubtotal)}</span></div>`;
+      if (addonGear) rowsHtml += `<div class="flex items-center justify-between"><span>Perlengkapan Sport</span><span class="text-slate-800 dark:text-slate-100">+${fmt(addonGear)}</span></div>`;
+      if (addonDrink) rowsHtml += `<div class="flex items-center justify-between"><span>Isotonik & Handuk</span><span class="text-slate-800 dark:text-slate-100">+${fmt(addonDrink)}</span></div>`;
+      rowsHtml += `<div class="flex items-center justify-between"><span>Biaya Layanan</span><span class="text-slate-800 dark:text-slate-100">+${fmt(serviceFee)}</span></div>`;
+      if (discount) rowsHtml += `<div class="flex items-center justify-between text-mahoni-green dark:text-emerald-400 font-bold"><span>Voucher</span><span>-${fmt(discount)}</span></div>`;
+
+      document.getElementById('paymentBreakdownRows').innerHTML = rowsHtml;
+      document.getElementById('bookingTotalPrice').textContent = fmt(grandTotal);
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      if (!activeBookingItem) return;
+
+      const isSport = activeBookingItem.category === 'Sport';
+      const court = document.getElementById('bookingCourtSelect').value;
+      const dateStr = document.getElementById('bookingDate').value;
+      const duration = isSport ? selectedSportDuration : parseInt(document.getElementById('bookingDuration').value || '1', 10);
+
+      let bookedHours = [];
+      let scheduleText = `${duration} ${activeBookingItem.category === 'Kos' ? 'Bulan' : 'Malam'}`;
+
+      if (isSport) {
+        const blockedHours = getBlockedHours(activeBookingItem.id, court, dateStr);
+        const seq = computeConsecutiveHours(selectedTimeSlot, duration);
+        if (!seq || seq.some(h => blockedHours.includes(h))) {
+          showToast('Slot sudah terbooking.');
+          return;
+        }
+        bookedHours = seq;
+        scheduleText = `${selectedTimeSlot} – ${formatEndHour(selectedTimeSlot, duration)} (${duration} Jam)`;
+        blockHoursInRegistry(activeBookingItem.id, court, dateStr, bookedHours);
+      }
+
+      const bookingRecord = {
+        code: activeDraftOrderId,
+        itemId: activeBookingItem.id,
+        venueTitle: activeBookingItem.title,
+        category: activeBookingItem.category,
+        city: activeBookingItem.city,
+        court: court,
+        date: dateStr,
+        checkoutDate: new Date(new Date(dateStr).getTime() + duration*86400000).toISOString().split('T')[0],
+        duration: duration,
+        startSlot: isSport ? selectedTimeSlot : null,
+        bookedHours: bookedHours,
+        scheduleText: scheduleText,
+        customerName: currentUser.name,
+        customerEmail: currentUser.email,
+        customerPhone: currentUser.phone,
+        paymentMethod: selectedPaymentMethod,
+        paymentStatus: 'Paid',
+        totalPrice: document.getElementById('bookingTotalPrice').textContent,
+        rescheduled: false,
+        nonRefundable: isSport,
+        createdAt: new Date().toISOString(),
+        tabType: 'aktif'
+      };
+
+      userBookings.unshift(bookingRecord);
+      localStorage.setItem('ulin_mahoni_bookings_sample', JSON.stringify(userBookings));
+      updateBookingBadge();
+
+      showToast(`Pemesanan ${bookingRecord.code} berhasil!`);
+      closeBookingPage();
+      openMyBookingsPage();
+    }
+
+    function updateBookingBadge() {
+      const badge = document.getElementById('bookingCountBadge');
+      if (!badge) return;
+      if (userBookings.length > 0) {
+        badge.textContent = userBookings.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function switchBookingTab(tabName) {
+      currentBookingTab = tabName;
+      ['semua', 'aktif', 'selesai'].forEach(t => {
+        const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (!btn) return;
+        if (t === tabName) {
+          btn.className = 'text-mahoni-green dark:text-emerald-400 border-b-2 border-mahoni-green dark:border-emerald-400 pb-2 font-bold';
+        } else {
+          btn.className = 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white pb-2 font-medium';
+        }
+      });
+      renderMyBookingsTable();
+    }
+
+    function openMyBookingsModal() {
+      renderMyBookingsTable();
+      document.getElementById('mainCatalogView').classList.add('hidden');
+      document.getElementById('beranda').classList.add('hidden');
+      document.getElementById('bookingPageView').classList.add('hidden');
+      document.getElementById('myBookingsPageView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Alias for compatibility if called elsewhere
+    function openMyBookingsPage() {
+      openMyBookingsModal();
+    }
+
+    function closeMyBookingsPage() {
+      document.getElementById('myBookingsPageView').classList.add('hidden');
+      document.getElementById('mainCatalogView').classList.remove('hidden');
+      document.getElementById('beranda').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMyBookingsTable() {
+      const tbody = document.getElementById('myBookingsTableBody');
+      if (!tbody) return;
+
+      const filtered = userBookings.filter(b => {
+        if (currentBookingTab === 'aktif') return b.tabType === 'aktif';
+        if (currentBookingTab === 'selesai') return b.tabType === 'selesai';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 dark:text-slate-400">Tidak ada riwayat pemesanan pada kategori ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(b => {
+        let statusBadgeClass = 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300';
+        if (b.paymentStatus === 'Paid') statusBadgeClass = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300';
+
+        const createdDateFormatted = new Date(b.createdAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-mahoni-darkSurface/50 transition-colors">
+            <td class="py-4 px-4 align-top">
+              <span class="font-extrabold text-slate-900 dark:text-white block tabular-nums">${b.code}</span>
+              <span class="text-[10px] text-slate-400 dark:text-slate-400 block mt-0.5">🕒 ${createdDateFormatted}</span>
+            </td>
+            <td class="py-4 px-4 align-top">
+              <span class="font-bold text-slate-900 dark:text-white block">${b.venueTitle}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">${b.court}</span>
+            </td>
+            <td class="py-4 px-4 align-top tabular-nums text-slate-700 dark:text-slate-300">
+              <span class="block">📅 ${b.date}</span>
+              <span class="block text-[10px] text-slate-400 dark:text-slate-400 mt-0.5">📅 ${b.checkoutDate || b.date}</span>
+            </td>
+            <td class="py-4 px-4 align-top font-bold text-slate-900 dark:text-white tabular-nums">${b.totalPrice}</td>
+            <td class="py-4 px-4 align-top">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${statusBadgeClass}">${b.paymentStatus}</span>
+              <span class="text-[10px] text-slate-400 dark:text-slate-400 block mt-1">${b.paymentMethod.includes('DOKU') ? 'VA - Web' : 'QRIS - Web'}</span>
+            </td>
+            <td class="py-4 px-4 align-top text-right font-bold text-slate-400">
+              ${b.category === 'Sport' && !b.rescheduled ? `<button type="button" onclick="openRescheduleModal('${b.code}')" class="text-mahoni-green dark:text-emerald-400 hover:underline text-[11px]">Reschedule</button>` : '—'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openRescheduleModal(code) {
+      rescheduleTargetCode = code;
+      const booking = userBookings.find(b => b.code === code);
+      if (!booking) return;
+
+      const item = catalogData.find(i => i.id === booking.itemId);
+      const venueTitle = booking.venueTitle;
+      document.getElementById('rescheduleVenueTitle').textContent = `Reschedule: ${venueTitle}`;
+      document.getElementById('rescheduleCurrentInfo').textContent = `Jadwal Lama: ${booking.date} (${booking.scheduleText || booking.court})`;
+
+      const courtSelect = document.getElementById('rescheduleCourtSelect');
+      const courtsList = (item && item.courts) ? item.courts : ['Court 1', 'Court 2'];
+      courtSelect.innerHTML = courtsList.map(c => `<option value="${c}" ${c === booking.court ? 'selected' : ''}>${c}</option>`).join('');
+
+      const dateInput = document.getElementById('rescheduleDateInput');
+      const todayISO = new Date().toISOString().split('T')[0];
+      dateInput.min = todayISO;
+      dateInput.value = booking.date || todayISO;
+
+      document.getElementById('rescheduleDurationLabel').textContent = `${booking.duration || 1} Jam`;
+      rescheduleSelectedSlot = booking.startSlot || '08:00';
+
+      renderRescheduleSlots();
+
+      const modal = document.getElementById('rescheduleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRescheduleModal() {
+      document.getElementById('rescheduleModal').classList.add('hidden');
+      document.getElementById('rescheduleModal').classList.remove('flex');
+    }
+
+    function renderRescheduleSlots() {
+      const booking = userBookings.find(b => b.code === rescheduleTargetCode);
+      if (!booking) return;
+
+      const court = document.getElementById('rescheduleCourtSelect').value;
+      const dateStr = document.getElementById('rescheduleDateInput').value;
+      const duration = booking.duration || 1;
+
+      // ignore current booking's original booked hours when checking availability on same date/court
+      const ignore = (booking.date === dateStr && booking.court === court) ? (booking.bookedHours || []) : [];
+      const blockedHours = getBlockedHours(booking.itemId, court, dateStr, ignore);
+      const slots = sportHourlySlots;
+
+      const currentSeq = computeConsecutiveHours(rescheduleSelectedSlot, duration);
+      if (!currentSeq || currentSeq.some(h => blockedHours.includes(h))) {
+        const firstAvail = slots.find(s => {
+          const seq = computeConsecutiveHours(s, duration);
+          return seq && !seq.some(h => blockedHours.includes(h));
+        });
+        if (firstAvail) rescheduleSelectedSlot = firstAvail;
+      }
+
+      const activeRange = computeConsecutiveHours(rescheduleSelectedSlot, duration) || [];
+      const hasConflict = activeRange.length === 0 || activeRange.some(h => blockedHours.includes(h));
+
+      document.getElementById('rescheduleRangeBanner').textContent = hasConflict ? `Durasi ${duration} Jam tidak tersedia pada pilihan ini` : `Jadwal baru dipilih: ${rescheduleSelectedSlot} – ${formatEndHour(rescheduleSelectedSlot, duration)} (${duration} Jam)`;
+      document.getElementById('confirmRescheduleBtn').disabled = hasConflict;
+
+      const grid = document.getElementById('rescheduleSlotGrid');
+      grid.innerHTML = slots.map(slot => {
+        const isHourBooked = blockedHours.includes(slot);
+        const seq = computeConsecutiveHours(slot, duration);
+        const cannotFit = !seq || seq.some(h => blockedHours.includes(h));
+        const isInRange = !hasConflict && activeRange.includes(slot);
+
+        if (isHourBooked) {
+          return `
+            <button type="button" onclick="showToast('Jam ${slot} sudah terbooking')" class="py-2 px-1 rounded-xl text-center border border-rose-200 bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:border-rose-800 dark:text-rose-400 cursor-not-allowed flex flex-col items-center justify-center leading-tight">
+              <span class="text-xs font-bold line-through tabular-nums">${slot}</span>
+              <span class="text-[8px] font-extrabold uppercase">Terbooking</span>
+            </button>
+          `;
+        }
+        return `<button type="button" onclick="selectRescheduleSlot('${slot}')" class="py-2 px-1 rounded-xl text-xs font-bold border transition-all flex flex-col items-center justify-center ${isInRange ? 'bg-mahoni-green text-white border-mahoni-green shadow-xs' : cannotFit ? 'bg-slate-100 dark:bg-mahoni-darkSurface dark:border-mahoni-darkBorder text-slate-400 dark:text-slate-500' : 'bg-slate-50 dark:bg-mahoni-darkSurface dark:border-mahoni-darkBorder dark:text-slate-200 text-slate-700 hover:border-mahoni-green'}"><span>${slot}</span></button>`;
+      }).join('');
+    }
+
+    function selectRescheduleSlot(slot) {
+      rescheduleSelectedSlot = slot;
+      renderRescheduleSlots();
+    }
+
+    function submitReschedule(e) {
+      e.preventDefault();
+      const booking = userBookings.find(b => b.code === rescheduleTargetCode);
+      if (!booking) return;
+
+      const court = document.getElementById('rescheduleCourtSelect').value;
+      const dateStr = document.getElementById('rescheduleDateInput').value;
+      const duration = booking.duration || 1;
+      const newBookedHours = computeConsecutiveHours(rescheduleSelectedSlot, duration);
+
+      const ignore = (booking.date === dateStr && booking.court === court) ? (booking.bookedHours || []) : [];
+      const blockedHours = getBlockedHours(booking.itemId, court, dateStr, ignore);
+
+      if (!newBookedHours || newBookedHours.some(h => blockedHours.includes(h))) {
+        showToast('Slot waktu baru sudah terbooking.');
+        return;
+      }
+
+      // Release old booked hours
+      if (booking.date && booking.court && booking.bookedHours) {
+        releaseHoursInRegistry(booking.itemId, booking.court, booking.date, booking.bookedHours);
+      }
+
+      // Block new hours
+      blockHoursInRegistry(booking.itemId, court, dateStr, newBookedHours);
+
+      booking.court = court;
+      booking.date = dateStr;
+      booking.startSlot = rescheduleSelectedSlot;
+      booking.bookedHours = newBookedHours;
+      booking.scheduleText = `${rescheduleSelectedSlot} – ${formatEndHour(rescheduleSelectedSlot, duration)} (${duration} Jam)`;
+      booking.rescheduled = true;
+
+      localStorage.setItem('ulin_mahoni_bookings_sample', JSON.stringify(userBookings));
+      closeRescheduleModal();
+      renderMyBookingsTable();
+      showToast(`Jadwal ${booking.code} berhasil di-reschedule!`);
+    }
+
+    function openInfoModal(topic) {
+      document.getElementById('genericModalTitle').textContent = topic;
+      document.getElementById('genericModalBody').innerHTML = `<p class="text-slate-700 dark:text-slate-200">Informasi resmi mengenai ${topic} Ulin Mahoni.</p>`;
+      const modal = document.getElementById('genericModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeGenericModal() {
+      document.getElementById('genericModal').classList.add('hidden');
+      document.getElementById('genericModal').classList.remove('flex');
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === 'ID' ? 'EN' : 'ID';
+      document.getElementById('langLabel').textContent = currentLang;
+      showToast(currentLang === 'ID' ? 'Bahasa Indonesia' : 'English');
+    }
+    function setActiveNav(el) {}
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
